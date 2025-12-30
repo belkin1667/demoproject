@@ -7,13 +7,22 @@ if [[ $# -ne 1 ]]; then
 fi
 
 NEW="$1"
+
+if [[ ! "$NEW" =~ ^[a-z_-]+$ ]]; then
+  echo "Error: name must contain only a-z, '-' or '_'." >&2
+  exit 1
+fi
+
 NEW_UPPER=$(printf "%s" "$NEW" | tr '[:lower:]' '[:upper:]')
-NEW_CAP=${NEW^} # first letter uppercased, rest unchanged
+first_char=${NEW:0:1}
+rest_chars=${NEW:1}
+# capitalize first character (works on macOS bash 3.x)
+NEW_CAP="$(printf "%s%s" "$(printf "%s" "$first_char" | tr '[:lower:]' '[:upper:]')" "$rest_chars")"
 ROOT="${ROOT_DIR:-.}"
 
 # 1) Update file contents
 # Skips .git by default via find’s -path check; adjust excludes if needed.
-find "$ROOT" -type f ! -path "*/.git/*" -print0 |
+find "$ROOT" -type f ! -path "*/.git/*" ! -name "initialize.sh" -print0 |
   xargs -0 perl -0777 -pi -e \
     's/NETBOT/'"$NEW_UPPER"'/g;
      s/Netbot/'"$NEW_CAP"'/g;
