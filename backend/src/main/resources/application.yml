@@ -1,0 +1,74 @@
+
+spring:
+  application:
+    name: netbot-backend
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/netbot
+    username: netbot_user
+    password: netbot_password
+    driver-class-name: org.postgresql.Driver
+  
+  liquibase:
+    change-log: classpath:db/changelog/changelog.xml
+    default-schema: public
+  
+  data:
+    jdbc:
+      repositories:
+        enabled: true
+  
+  jpa:
+    enabled: false
+
+server:
+  port: 8080
+
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    org:
+      springframework:
+        jdbc:
+          core=DEBUG:
+    io.netbot: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.data.jdbc: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/netbot
+    driver-class-name: org.postgresql.Driver
+    username: netbot_user
+    password: netbot_password
+
+  liquibase:
+    enabled: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  
+  datasource:
+    url: jdbc:postgresql://postgres:5432/netbot
+    username: ${DB_USERNAME:netbot_user}
+    password: ${DB_PASSWORD:netbot_password}

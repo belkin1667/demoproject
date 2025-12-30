@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:6432/netbot_test
+    username: netbot_test_user
+    password: netbot_test_password
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/changelog.xml
+    default-schema: public
+
+  sql:
+    init:
+      mode: never
+
+logging:
+  level:
+    io.netbot: INFO
+    org.springframework: WARN
+    org.springframework.security: WARN
+    org.springframework.data: WARN
+    org.testcontainers: INFO
+    com.github.dockerjava: WARN
+    org.testcontainers.dockerclient: WARN
+    org.testcontainers.containers: INFO
