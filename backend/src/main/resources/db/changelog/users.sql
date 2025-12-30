@@ -1,6 +1,6 @@
 --liquibase formatted sql
 
---changeset netbot:001-create-users-table
+--changeset demoproject:001-create-users-table
 CREATE TABLE users (
    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
    username TEXT NOT NULL UNIQUE,

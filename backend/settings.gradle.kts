@@ -1,2 +1,2 @@
-rootProject.name = "netbot-backend"
+rootProject.name = "demoproject-backend"
 

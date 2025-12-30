@@ -1,13 +1,13 @@
-# AICODE-NOTE: Docker Compose setup for local NETBOT development with PostgreSQL
+# AICODE-NOTE: Docker Compose setup for local DEMOPROJECT development with PostgreSQL
 
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: netbot-postgres-test
+    container_name: demoproject-postgres-test
     environment:
-      POSTGRES_DB: netbot_test
-      POSTGRES_USER: netbot_test_user
-      POSTGRES_PASSWORD: netbot_test_password
+      POSTGRES_DB: demoproject_test
+      POSTGRES_USER: demoproject_test_user
+      POSTGRES_PASSWORD: demoproject_test_password
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
       - "6432:5432"
@@ -15,7 +15,7 @@ services:
       - postgres_data:/var/lib/postgresql/data/pgdata
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U netbot_user -d netbot"]
+      test: ["CMD-SHELL", "pg_isready -U demoproject_user -d demoproject"]
       interval: 10s
       timeout: 5s
       retries: 5

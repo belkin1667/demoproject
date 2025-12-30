@@ -1,12 +1,12 @@
 
 spring:
   application:
-    name: netbot-backend
+    name: demoproject-backend
   
   datasource:
-    url: jdbc:postgresql://localhost:5432/netbot
-    username: netbot_user
-    password: netbot_password
+    url: jdbc:postgresql://localhost:5432/demoproject
+    username: demoproject_user
+    password: demoproject_password
     driver-class-name: org.postgresql.Driver
   
   liquibase:
@@ -41,7 +41,7 @@ logging:
       springframework:
         jdbc:
           core=DEBUG:
-    io.netbot: DEBUG
+    io.demoproject: DEBUG
     org.springframework.security: DEBUG
     org.springframework.data.jdbc: DEBUG
   pattern:
@@ -54,10 +54,10 @@ spring:
       on-profile: test
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/netbot
+    url: jdbc:postgresql://localhost:5432/demoproject
     driver-class-name: org.postgresql.Driver
-    username: netbot_user
-    password: netbot_password
+    username: demoproject_user
+    password: demoproject_password
 
   liquibase:
     enabled: false
@@ -69,6 +69,6 @@ spring:
       on-profile: docker
   
   datasource:
-    url: jdbc:postgresql://postgres:5432/netbot
-    username: ${DB_USERNAME:netbot_user}
-    password: ${DB_PASSWORD:netbot_password}
+    url: jdbc:postgresql://postgres:5432/demoproject
+    username: ${DB_USERNAME:demoproject_user}
+    password: ${DB_PASSWORD:demoproject_password}

@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:6432/netbot_test
-    username: netbot_test_user
-    password: netbot_test_password
+    url: jdbc:postgresql://localhost:6432/demoproject_test
+    username: demoproject_test_user
+    password: demoproject_test_password
     driver-class-name: org.postgresql.Driver
 
   liquibase:
@@ -16,7 +16,7 @@ spring:
 
 logging:
   level:
-    io.netbot: INFO
+    io.demoproject: INFO
     org.springframework: WARN
     org.springframework.security: WARN
     org.springframework.data: WARN

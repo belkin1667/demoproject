@@ -34,7 +34,7 @@ const payloadExample = `{
   "query_id": "AAGhx2kYAAAAAOHHahh_U4ZU",
   "user": {
     "id": 123456,
-    "username": "netbot_demo",
+    "username": "demoproject_demo",
     "language_code": "en"
   },
   "start_param": "launch=miniapp",
@@ -87,7 +87,7 @@ function App() {
               <div className="rounded-2xl border border-primary/20 bg-gradient-to-b from-primary/10 to-background p-6 shadow-inner shadow-primary/10">
                 <div className="mb-4 flex items-center justify-between rounded-xl bg-background/70 px-3 py-2">
                   <div>
-                    <p className="text-sm font-semibold">NetBot Assistant</p>
+                    <p className="text-sm font-semibold">Demoproject Assistant</p>
                     <p className="text-xs text-muted-foreground">Online · replies instantly</p>
                   </div>
                   <div className="flex items-center gap-2 text-xs font-medium text-primary">
@@ -132,7 +132,7 @@ function App() {
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="bot-name">Bot username</Label>
-                  <Input id="bot-name" placeholder="@netbot_assistant" />
+                  <Input id="bot-name" placeholder="@demoproject_assistant" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="start-param">Start parameter</Label>
@@ -151,7 +151,7 @@ function App() {
                 <div className="flex items-center justify-between rounded-lg bg-accent/60 px-4 py-3 text-sm">
                   <div>
                     <p className="font-semibold text-foreground">Deep link</p>
-                    <p className="text-muted-foreground">https://t.me/netbot_assistant/app?start=launch</p>
+                    <p className="text-muted-foreground">https://t.me/demoproject_assistant/app?start=launch</p>
                   </div>
                   <Button size="sm" variant="outline">
                     Copy

@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# NETBOT Backend Test Runner
+# DEMOPROJECT Backend Test Runner
 # This script runs the Spring Boot application context tests with TestContainers
 
-echo "🚀 Running NETBOT Backend Tests with TestContainers..."
+echo "🚀 Running DEMOPROJECT Backend Tests with TestContainers..."
 echo "===================================================="
 
 # Check if Java is installed
@@ -44,12 +44,12 @@ echo ""
 echo "🐳 Docker status:"
 docker --version
 
-if ! docker ps | grep "netbot-postgres-test" | grep "6432->5432" &> /dev/null; then
+if ! docker ps | grep "demoproject-postgres-test" | grep "6432->5432" &> /dev/null; then
   echo "❌ PostgreSQL is not running or not accessible. Trying to start it..."
   docker-compose -f docker-compose-postgres-test.yml up -d
 fi
 
-if ! docker ps | grep "netbot-postgres-test" | grep "6432->5432" &> /dev/null; then
+if ! docker ps | grep "demoproject-postgres-test" | grep "6432->5432" &> /dev/null; then
   echo "❌ PostgreSQL is not accessible"
   exit 1
 fi

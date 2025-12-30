@@ -24,21 +24,22 @@ ROOT="${ROOT_DIR:-.}"
 # Skips .git by default via find’s -path check; adjust excludes if needed.
 find "$ROOT" -type f ! -path "*/.git/*" ! -name "initialize.sh" -print0 |
   xargs -0 perl -0777 -pi -e \
-    's/NETBOT/'"$NEW_UPPER"'/g;
-     s/Netbot/'"$NEW_CAP"'/g;
-     s/netbot/'"$NEW"'/g;'
+    's/DEMOPROJECT/'"$NEW_UPPER"'/g;
+     s/Demoproject/'"$NEW_CAP"'/g;
+     
+     s/demoproject/'"$NEW"'/g;'
 
-# 2) Rename paths containing netbot (bottom-up to avoid collisions)
-find "$ROOT" -depth -name '*netbot*' ! -path "*/.git/*" -print0 |
+# 2) Rename paths containing demopproject (bottom-up to avoid collisions)
+find "$ROOT" -depth -name '*demoproject*' ! -path "*/.git/*" -print0 |
   while IFS= read -r -d '' path; do
     dir=$(dirname "$path")
     base=$(basename "$path")
-    newbase=${base//NETBOT/$NEW_UPPER}
-    newbase=${newbase//Netbot/$NEW_CAP}
-    newbase=${newbase//netbot/$NEW}
+    newbase=${base//DEMOPROJECT/$NEW_UPPER}
+    newbase=${newbase//Demoproject/$NEW_CAP}
+    newbase=${newbase//demoproject/$NEW}
     if [[ "$base" != "$newbase" ]]; then
       mv "$path" "$dir/$newbase"
     fi
   done
 
-echo "Done. Replaced netbot variants with \"$NEW\" under $ROOT"
+echo "Done. Replaced demoproject variants with \"$NEW\" under $ROOT"
